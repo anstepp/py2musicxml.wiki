@@ -9,3 +9,5 @@ list_of_notes = [Note(4,4,0) for x in range(10)]
 time_signature = [(4,4)]
 
 new_part = Part(list_of_notes, time_signature)
+
+```
