@@ -1,0 +1,16 @@
+The Note object allows you to create a py2musicxml note.
+
+The arguments are: duration, octave, and pitch class.
+
+An example:
+
+```python
+
+# a chromatic scale in quarter notes
+
+chromatic_scale = []
+
+for x in range(11):
+    chromatic_scale.append(Note(1, 4, x))
+
+```
