@@ -1,4 +1,4 @@
-A Rest object represents a musical rest.
+A Rest object represents a musical rest. It can coexist in a list with [[Note]] objects.
 
 Example:
 
