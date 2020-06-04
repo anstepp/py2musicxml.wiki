@@ -14,3 +14,5 @@ for x in range(11):
     chromatic_scale.append(Note(1, 4, x))
 
 ```
+
+It can coexist with [[Rest]] objects in a list that is fed to a [[Part]] object.
