@@ -6,7 +6,7 @@ Py2MusicXML is a Python library designed for use with commercial engraving softw
 
 ## The Wiki
 
-Here you will find pages with help about different topics related to Py2MusicXML, as well as a couple tutorials for some simple tasks. It's important to remember that Py2MusicXML is in a state of constant development. There are a variety of ways to navigate the wiki, but 
+Here you will find pages with help about different topics related to Py2MusicXML, as well as a couple tutorials for some simple tasks. It's important to remember that Py2MusicXML is in a state of constant development. There are a variety of ways to navigate the wiki, but there are some suggested starting places below.
 
 
 ### Getting Started
