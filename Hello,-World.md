@@ -72,4 +72,6 @@ our_score.convert_to_xml("middle_c.musicxml")
 ```
 The argument is the filename we want python to create and fill with the MusicXML.
 
+If you are to open the `middle_c.musicxml` file in engraving software, you'll get the following:
+
 ![Middle C](images/middle_c.jpeg)
