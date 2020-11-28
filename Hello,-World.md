@@ -10,7 +10,9 @@ pitch_class = 0
 
 middle_c = Note(duration, octave, pitch_class)
 
-our_part = Part([note_list])
+time_signature = [(4,4)]
+
+our_part = Part([middle_c], time_signature)
 
 our_score = Score([our_part])
 
@@ -44,7 +46,29 @@ The next line is where things get good.
 middle_c = Note(duration, octave, pitch_class)
 ```
 
-This is where we create a [[Note]] using Py2MusicXML. Congratulations! In this case, we just create a middle c, just one note. Notice that the [[Note]] object has three variables in the parenthesis where we call it called `duration`, `octave`, and `pitch_class`. These are the three variables we just declared in the previous bit of code. This is convenient, so we can remember what goes where. 
+This is where we create a [[Note]] using Py2MusicXML. Congratulations! In this case, we just create a middle c, just one note. Notice that the [[Note]] object has three variables in the parenthesis where we call it called `duration`, `octave`, and `pitch_class`. These are the three variables we just declared in the previous bit of code. This is convenient, so we can remember what goes where. We could name them whatever we want (which could be very useful!), just as long as the arguments always in this order: duration, octave, and pitch class.
 
 
+Next we make a time signature.
+
+```python
+time_signature = [(4,4)]
+```
+
+The following code:
+```python
+our_part = Part([middle_c], time_signature)
+```
+We create a part from a list of notes. In this case, we just have one note, `middle_c`, that we enclose in brackets `[]`. If we had more notes (or, better, a preexisting list of notes), we could feed them all in like this. The cool bit here is that Py2MusicXML will break everything into measures for you. It will cycle endlessly through the time signatures we feed it.
+
+Just like creating a [[Part]] and using a list of [[Note]]s, we create a [[Score]] with a list of [[Part]]s.
+```python
+our_score = Score([our_part])
+```
+
+Now, there's a [[Score]] object called `our_score`. To convert this score to MusicXML, there's a method we call on it with dot notation like so:
+```python
+our_score.convert_to_xml("middle_c.musicxml")
+```
+The argument is the filename we want python to create and fill with the MusicXML.
 
