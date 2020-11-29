@@ -61,6 +61,13 @@ def major_scale_creator(octave, starting_pitch):
     scale_list = []
     for pc in major_scale:
         scale_list.append(Note(dur, octave, starting_pitch + pc))
+    return scale_list
 ```
 
-This function could then be called to create the major scale with more specificity where the pitch classes were hard coded in.
+This function could then be called to create the major scale with more specificity where the pitch classes were hard coded in. Like so:
+
+```python
+
+e_flat_major = major_scale_creator(4, 3)
+
+```
