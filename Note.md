@@ -17,12 +17,14 @@ An example:
 
 chromatic_scale = []
 
-for x in range(11):
+for x in range(12):
     chromatic_scale.append(Note(1, 4, x))
 
 ```
 
 For a chromatic scale starting on middle c in quarter notes.
+
+![Chromatic Scale](images/dissertation_ex_003.jpeg)
 
 It can coexist with [[Rest]] objects in a list that is fed to a [[Part]] object. You can `print` a note, and it will give the duration, octave, and pitch class.
 
