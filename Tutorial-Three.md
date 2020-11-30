@@ -19,7 +19,7 @@ major_scale_intervals = [2, 2, 1, 2, 2, 2, 1]
 
 pc = 0
 
-for interval in major_scale:
+for interval in major_scale_intervals:
     pc += interval
     note_list.append(Note(duration, octave, pc))
 
@@ -39,4 +39,12 @@ score.convert_to_xml(filename)
 
 The big changes are the `major_scale_intervals` and the `for` loop.
 
-The list `major_scale_intervals`, instead of containing the pitch classes for a C major scale, instead consist of distances - whole or half steps. In this case, we will be procedurally following these distances
+The list `major_scale_intervals`, instead of containing the pitch classes for a C major scale, instead consist of distances - whole or half steps. In this case, we will be procedurally following these distances by altering the `pc` variable in the `for` loop that follows.
+
+The for loop is similar to the loop in [[Tutorial Two]], but instead of simple substituting the values of the major scale pitch classes, we increase the `pc` variable by the distance of the current value in the `major_scale_intervals` variable.
+
+
+
+
+
+
