@@ -1,0 +1,53 @@
+# Tutorial Five: More *Sogetto Cavato* with Conditions
+
+## Introduction
+
+In [[Tutorial Four]], we created a function that would return solfege from the vowels in a string.
+
+In this Tutorial, we'll add some conditions to our function. These conditions will help to accomodate other possibilities and situations that might come up. Even though it's more code, it's code that can produce more interesting results, as well as deal with situations we couldn't anticipate in the previous tutorial.
+
+## What Conditions Exist?
+
+In our previous example, we could only deal with the *sogetto cavato* directly used in Josquin's *Vive le roi*. In effect, the code written only deals with four conditions, mapped to the four notes in the *cantus firmus*. Those letters are 'v,' 'e,' 'i,' and 'o.' Even though we can render a *Vive le roi*, there's plenty of letters left in the alphabet we haven't dealt with, not to mention non-letter parts of strings like spaces and periods.
+
+For now, let's keep things simple, and focus just on the possibilities for solfège. If we keep the "ut" for "do," and ignore "ti" (as Josquin didn't have a "ti" to work with), we'd have these possible vowels (plus 'v'):
+
+```python
+
+solefge_list = ['a', 'e', 'i', 'o', 'u', 'v']
+
+```
+
+The fact that these map to our vowels isn't an accident. But wait! If we go through solfège, we have "do, re, mi, fa, sol, la" - two 'a' situations!
+
+We can totally address this in the code. The good news is that Python dictionaries don't let you have two identical key values. This is great for solving the problem, but we still have two possible interpretations of translating 'a' to a note.
+
+This is where using conditions can help. We can create a "fa" and a "la" in our list, and use some programming to accomodate having both these conditions.
+
+And, as we move on to dealing with these conditions, we should note we already used a condition in the previous tutorial! This line of code:
+
+```python
+    if letter in solfege_vowels:
+```
+
+Evaluates if the letter is one we can deal with. Let's make this more sophisticated and have more options.
+
+## The New Dictionary
+
+Our new dictionary with all the possibilities would look something like this:
+
+```python
+
+solefge_dict = {
+    'u': 0,
+    'v': 0,
+    'e': 2,
+    'i': 4,
+    'fa': 5,
+    'o': 7,
+    'la': 9,
+    }
+
+```
+
+Now, we've dealt with the fact we could have 'fa' or 'la'. There's a problem, though. The previous tutorial code that iterates through the string iterates through each letter individually. It will never return a `5` or `9` because the keys are two letters long.
