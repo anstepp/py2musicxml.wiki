@@ -1,10 +1,10 @@
 # Tutorial Three: A Major Scale, Another Way
 
-In [[Tutorial Two]] we built a major scale by hard coding the pitch classes from a C. We concluded writing a function that would return a list of notes that was a major scale based on our selected starting pitch.
+In [[Tutorial Two]] we built a major scale by hard coding the pitch classes from a C. We concluded by writing a function that would return a list of notes that was a major scale, based on our selected starting pitch.
 
-There are more sophisticated ways of creating series of pitches, namely by using intervals. In this manner, we can create more abstract representations of compositional content, allowing for larger uses. This is, in essence, the founding ideal of Py2MusicXML - prototyping for compositional purposes.
+There are more sophisticated ways of creating series of pitches, namely by using intervals. In this manner, we can create more abstract representations of compositional content, allowing for more complex uses. This is, in essence, the founding principle of Py2MusicXML - prototyping for compositional purposes.
 
-Here is the rewritten previous tutorial to instead focus on interval instead of direct pitch classes.
+Below is the previous tutorial code, rewritten to instead focus on interval instead of direct pitch classes.
 
 ```python
 
@@ -37,11 +37,13 @@ score.convert_to_xml(filename)
 
 ```
 
-The big changes are the `major_scale_intervals` and the `for` loop.
+[C Major](images/c_major.jpeg)
+
+The big changes from [[Tutorial Two]] are the `major_scale_intervals` and the `for` loop.
 
 The list `major_scale_intervals`, instead of containing the pitch classes for a C major scale, instead consist of distances - whole or half steps. In this case, we will be procedurally following these distances by altering the `pc` variable in the `for` loop that follows.
 
-The for loop is similar to the loop in [[Tutorial Two]], but instead of simple substituting the values of the major scale pitch classes, we increase the `pc` variable by the distance of the current value in the `major_scale_intervals` variable, as seen below.
+The `for` loop is similar to the loop in [[Tutorial Two]], but instead of simply substituting the values of the major scale pitch classes, we increase the `pc` variable by the distance of the current value in the `major_scale_intervals` variable, as seen below.
 
 ```python
 
@@ -75,6 +77,8 @@ def create_major_scale(starting_pc):
 
 ```
 
+[E-flat Major](images/e_flat_major.jpeg)
+
 Encapsulating the major scale function like this allows for more expansive uses if one continues to abstract what is possible in the function.
 
 ```python
@@ -95,15 +99,17 @@ def create_scale(starting_pc, intervals):
 
     return scale
 
-octatonic = [0,1,2,1,2,1,2,1]
-pentatonic = [0,2,2,3,2]
+octatonic = [0,1,2,1,2,1,2]
+pentatonic = [0,2,2,3,2,3]
 
 octatonic_scale = create_scale(0, octatonic)
 pentatonic_scale = create_scale(0, pentatonic)
 
 ```
 
+[Octatonic and Pentatonic Scales](images/octatonic_pentatonic.jpeg)
 
+Abstraction like this can be used to generate more sophisticated musical structures, such as *Sogetto Cavato*, as seen in [[Tutorial Four]].
 
 
 

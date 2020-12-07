@@ -22,4 +22,6 @@ our_score.convert_to_xml("our_score.musicxml")
 
 ```
 
+Calling the `convert_to_xml()` function will write a file dictated by the string you pass as an argument.
+
 The Score object will pad empty measures onto parts that are shorter than the longest.
