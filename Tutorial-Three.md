@@ -37,7 +37,7 @@ score.convert_to_xml(filename)
 
 ```
 
-[C Major](images/c_major.jpeg)
+![C Major](images/c_major.jpeg)
 
 The big changes from [[Tutorial Two]] are the `major_scale_intervals` and the `for` loop.
 
@@ -77,7 +77,7 @@ def create_major_scale(starting_pc):
 
 ```
 
-[E-flat Major](images/e_flat_major.jpeg)
+![E-flat Major](images/e_flat_major.jpeg)
 
 Encapsulating the major scale function like this allows for more expansive uses if one continues to abstract what is possible in the function.
 
@@ -107,7 +107,7 @@ pentatonic_scale = create_scale(0, pentatonic)
 
 ```
 
-[Octatonic and Pentatonic Scales](images/octatonic_pentatonic.jpeg)
+![Octatonic and Pentatonic Scales](images/octatonic_pentatonic.jpeg)
 
 Abstraction like this can be used to generate more sophisticated musical structures, such as *Sogetto Cavato*, as seen in [[Tutorial Four]].
 

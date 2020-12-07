@@ -26,7 +26,7 @@ filename = 'diatonic_scale.musicxml'
 score.convert_to_xml(filename)
 ```
 
-[C Major](images/c_major.jpeg)
+![C Major](images/c_major.jpeg)
 
 Some of this will look familiar from the [[Hello, World]] tutorial. The main difference is this bit of code:
 
@@ -72,6 +72,6 @@ e_flat_major = major_scale_creator(4, 3)
 
 ```
 
-[E-flat Major](images/e_flat_major.jpeg)
+![E-flat Major](images/e_flat_major.jpeg)
 
 Explore [[Tutorial Three]] for another way of building a Major Scale.
