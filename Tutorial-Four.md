@@ -26,7 +26,6 @@ sc_dict = {
     'v': 0,
     'e': 2,
     'i': 4,
-    'a': 5,
     'o': 7,
 }
 ```
@@ -51,7 +50,6 @@ def convert_to_sogetto(string_to_convert):
         'v': 0,
         'e': 2,
         'i': 4,
-        'a': 5,
         'o': 7,
     }
     solfege_vowels = []
@@ -101,3 +99,5 @@ vive_score.convert_to_xml("viveleroi.musicxml")
 Opening in engraving software would lead to this result:
 
 ![*Vive le roi*](images/vive_cantus.jpeg)
+
+[[Tutorial Five]] takes the *sogetto cavato* idea to even more abstraction!
