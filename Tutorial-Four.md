@@ -47,6 +47,18 @@ We can then write a function that will take a string, and translate it to a list
 ```python
 
 def convert_to_sogetto(string_to_convert):
+    sc_dict = {
+        'v': 0,
+        'e': 2,
+        'i': 4,
+        'a': 5,
+        'o': 7,
+    }
+    solfege_vowels = []
+
+    for key, value in sc_dict:
+        solfege_vowels.append(key)
+   
     pc_list = []
     for letter in string_to_convert:
         if letter in solfege_vowels:
@@ -57,3 +69,35 @@ def convert_to_sogetto(string_to_convert):
 
 ```
 
+We can then call this function, passing in our string:
+
+```python
+
+vlr = 'viveleroi'
+
+vive_pc = convert_to_sogetto(vlr)
+
+```
+
+And then convert, using Py2MusicXML, into an xml document with a *cantus firmus* from this conversion process.
+
+```python
+
+vive_note_list = []
+
+for pc in vive_pc: 
+    vive_note_list.append(Note(4, 4, pc))
+
+time_sig = [(2,2)]
+
+vive_cantus_firmus = Part(vive_note_list, time_sig)
+
+vive_score = Score([vive_cantus_firmus])
+
+vive_score.convert_to_xml("viveleroi.musicxml")
+
+```
+
+Opening in engraving software would lead to this result:
+
+![*Vive le roi*](images/vive_cantus.jpeg)
