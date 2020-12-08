@@ -192,3 +192,6 @@ vlr_score.convert_to_xml("vlr_cantus_firmus.musicxml")
 We can, just like Josquin, write a mass based on a text. In our case, we're using delicious cream and dairy products. But, if we run this code, we'll get this as a result:
 
 ![*Cantus firmus* for a buttery Mass](images/sc_landolakes.jpeg)
+
+I'll leave it as a task for the reader to decide how to deal with an 
+'a' without and 'f' or 'l' before it, and how to write that code. So many possibilities!
