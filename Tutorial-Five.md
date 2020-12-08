@@ -94,11 +94,12 @@ This will print this:
 8, 'i'
 ```
 
-### Combining `Enumerate` and Concatenation
+## Combining `enumerate` and Concatenation
 
 If we combine both of the last bits of code, we can create a function that will iterate over a string, and return `a` plus whatever letter comes before it.
 
 ```python
+from py2musicxml.notation import Note, Part, Score
 
 vlr = 'viveleroi'
 
@@ -128,5 +129,66 @@ def modified_get_cantus_firmus(string_to_convert):
         else:
             pass
 
+vlr_note_list = modified_get_cantus_firmus(vlr)
+
+time_sig = [(2,2)]
+
+vlr_part = Part([vlr_note_list], time_sig)
+
+vlr_score = Score([vlr_part])
+
+vlr_score.convert_to_xml("vlr_cantus_firmus.musicxml")
+
+```
+The result will be the same as our previous tutorial:
+
+![*Vive le roi*](images/vive_cantus.jpeg)
+
+Of course, the *Vive le roi* letters don't use our new code! Let's try some letters that will invoke our code.
+
+```python
+from py2musicxml.notation import Note, Part, Score
+
+vlr = 'landolakes'
+
+solefge_dict = {
+    'u': 0,
+    'v': 0,
+    'e': 2,
+    'i': 4,
+    'fa': 5,
+    'o': 7,
+    'la': 9,
+    }
+
+solfege_vowels = []
+
+for key, value in sc_dict:
+    solfege_vowels.append(key)
+
+def modified_get_cantus_firmus(string_to_convert):
+    note_list = []
+    for idx, letter in enumerate(string_to_convert):
+        if letter == 'a' and idx != 0:
+            concat_letter = string_to_convert[idx - 1] + letter
+            note_list.append(solefge_dict[concat_letter])
+        elif letter in solfege_vowels:
+            note_list.append(solefge_dict[letter])
+        else:
+            pass
+
+vlr_note_list = modified_get_cantus_firmus(vlr)
+
+time_sig = [(2,2)]
+
+vlr_part = Part([vlr_note_list], time_sig)
+
+vlr_score = Score([vlr_part])
+
+vlr_score.convert_to_xml("vlr_cantus_firmus.musicxml")
+
 ```
 
+We can, just like Josquin, write a mass based on a text. In our case, we're using delicious cream and dairy products. But, if we run this code, we'll get this as a result:
+
+![*Cantus firmus* for a buttery Mass](images/sc_landolakes.jpeg)
