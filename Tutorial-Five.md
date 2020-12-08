@@ -32,7 +32,7 @@ And, as we move on to dealing with these conditions, we should note we already u
 
 Evaluates if the letter is one we can deal with. Let's make this more sophisticated and have more options.
 
-## The New Dictionary
+## The New Solfège Dictionary
 
 Our new dictionary with all the possibilities would look something like this:
 
@@ -50,4 +50,83 @@ solefge_dict = {
 
 ```
 
-Now, we've dealt with the fact we could have 'fa' or 'la'. There's a problem, though. The previous tutorial code that iterates through the string iterates through each letter individually. It will never return a `5` or `9` because the keys are two letters long.
+Now, we've dealt with the fact we could have 'fa' or 'la'. There's a problem, though. The previous tutorial code that iterates through the string iterates through each letter individually. It will never return a `5` or `9` because the keys are two letters long. Therefore, our previous tutorial will need adjustments to accomodate our two letter strings `fa` and `la`.
+
+### Concatenating to Produce 2-letter Strings
+
+Python is nice and has overloaded operators for math symbols. It's fun because we can "add" two strings together to get a longer string. Super fun. So, adding `'l'` and `'a'` will give us `'la'`. This is great, because it's exactly what we need. In action:
+
+```python
+
+l = 'l'
+a = 'a'
+
+la = l + a
+
+```
+
+### Indexing to Get Other Locations in an Iteration
+
+Python allows us simply to iterate over any iterable data type. This is nice, but sometimes we need an index to solve some problems. To allow this, Python has an `enumerate` function that will allow access to the indices.
+
+To use `enumerate` we simply add it to a loop, like so:
+
+```python
+
+vlr = 'viveleroi'
+
+for idx, letter in enumerate(vlr):
+    print(idx, letter)
+
+```
+
+This will print this:
+
+```bash
+0, 'v'
+1, 'i'
+2, 'v'
+3, 'e'
+4, 'l'
+5, 'e'
+6, 'r'
+7, 'o'
+8, 'i'
+```
+
+### Combining `Enumerate` and Concatenation
+
+If we combine both of the last bits of code, we can create a function that will iterate over a string, and return `a` plus whatever letter comes before it.
+
+```python
+
+vlr = 'viveleroi'
+
+solefge_dict = {
+    'u': 0,
+    'v': 0,
+    'e': 2,
+    'i': 4,
+    'fa': 5,
+    'o': 7,
+    'la': 9,
+    }
+
+solfege_vowels = []
+
+for key, value in sc_dict:
+    solfege_vowels.append(key)
+
+def modified_get_cantus_firmus(string_to_convert):
+    note_list = []
+    for idx, letter in enumerate(string_to_convert):
+        if letter == 'a' and idx != 0:
+            concat_letter = string_to_convert[idx - 1] + letter
+            note_list.append(solefge_dict[concat_letter])
+        elif letter in solfege_vowels:
+            note_list.append(solefge_dict[letter])
+        else:
+            pass
+
+```
+
